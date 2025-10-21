@@ -1,37 +1,37 @@
-$dependencies = <<-SCRIPT
-  sudo apt update -y
-  sudo apt install -y curl
-SCRIPT
-# bento/ubuntu-22.04
 Vagrant.configure("2") do |config|
+  # [...]
   config.vm.box = 'bento/ubuntu-22.04'
-
-  config.vm.provision "shell", inline: $dependencies
+  config.vm.box_url = 'https://vagrantcloud.com/bento/boxes/ubuntu-24.04'
 
   config.vm.define "efarhatS" do |control|
     control.vm.hostname = "efarhatS"
     control.vm.network "private_network", ip: "192.168.56.110"
-    control.vm.provision "shell", inline: <<-SHELL
-      curl -sfL https://get.k3s.io | \
-      INSTALL_K3S_EXEC="--node-ip=192.168.56.110 --advertise-address=192.168.56.110 --tls-san=192.168.56.110" sh -
-    SHELL
-    control.vm.provider "REDACTED" do |v|
+    control.vm.provider "virtualbox" do |v|
+      v.customize ["modifyvm", :id, "--name", "efarhatS"]
       v.name = "efarhatS"
       v.memory = 1024
       v.cpus = 1
-      end
+    end
+    control.vm.provision "shell", inline: => SHELL
+      curl -sfL https://get.k3s.io | \
+      INSTALL_K3S_EXEC="--node-ip=192.168.56.110 --advertise-address=192.168.56.110 --tls-san=192.168.56.110" sh -
+    SHELL
+      control.vm.provision "shell", path: $path
     # config.vm.provision "shell", inline: "curl -sfL https://get.k3s.io | \
     #   INSTALL_K3S_EXEC="--node-ip=192.168.56.110 --advertise-address=192.168.56.110 --tls-san=192.168.56.110" sh -"
   end
-
   config.vm.define "efarhatSW" do |control|
     control.vm.hostname = "efarhatSW"
     control.vm.network "private_network", ip: "192.168.56.111"
-    control.vm.provider "REDACTED" do |v|
+    control.vm.provider "virtualbox" do |v|
+      v.customize ["modifyvm", :id, "--name", "efarhatSW"]
       v.name = "efarhatSW"
       v.memory = 512
       v.cpus = 1
     end
+    config.vm.provision "shell", inline: <<-SHELL
+    SHELL
+    control.vm.provision "shell", path: $path
   end
-
+#   curl -sfL https://get.k3s.io | K3S_URL="https://192.168.56.110:6443" K3S_TOKEN="K10a347731bfe42d62fbffeffaba60b4d5dd0d1fb0a417a3d70ccd6296286ad2bba::server:e6dddc39bf11f98f2ba0ea632c386c51" INSTALL_K3S_EXEC="--node-ip=192.168.56.111" sh -
 end
