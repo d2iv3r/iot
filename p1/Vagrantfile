@@ -2,22 +2,26 @@ $dependencies = <<-SCRIPT
   sudo apt update -y
   sudo apt install -y curl
 SCRIPT
-
+# bento/ubuntu-22.04
 Vagrant.configure("2") do |config|
-  config.vm.box = 'ubuntu/focal64'
+  config.vm.box = 'bento/ubuntu-22.04'
 
   config.vm.provision "shell", inline: $dependencies
 
   config.vm.define "efarhatS" do |control|
     control.vm.hostname = "efarhatS"
     control.vm.network "private_network", ip: "192.168.56.110"
+    server.vm.provision "shell", inline: <<-SHELL
+      curl -sfL https://get.k3s.io | \
+      INSTALL_K3S_EXEC="--node-ip=192.168.56.110 --advertise-address=192.168.56.110 --tls-san=192.168.56.110" sh -
+    SHELL
     control.vm.provider "REDACTED" do |v|
       v.name = "efarhatS"
-      v.memory = 2048
+      v.memory = 1024
       v.cpus = 1
       end
-    config.vm.provision "shell", inline: "curl -sfL https://get.k3s.io | \
-      INSTALL_K3S_EXEC="--node-ip=192.168.56.110 --advertise-address=192.168.56.110 --tls-san=192.168.56.110" sh -"
+    # config.vm.provision "shell", inline: "curl -sfL https://get.k3s.io | \
+    #   INSTALL_K3S_EXEC="--node-ip=192.168.56.110 --advertise-address=192.168.56.110 --tls-san=192.168.56.110" sh -"
   end
 
   config.vm.define "efarhatSW" do |control|
@@ -25,7 +29,7 @@ Vagrant.configure("2") do |config|
     control.vm.network "private_network", ip: "192.168.56.111"
     control.vm.provider "REDACTED" do |v|
       v.name = "efarhatSW"
-      v.memory = 1024
+      v.memory = 512
       v.cpus = 1
     end
   end
