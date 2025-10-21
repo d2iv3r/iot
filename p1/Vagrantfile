@@ -11,7 +11,7 @@ Vagrant.configure("2") do |config|
   config.vm.define "efarhatS" do |control|
     control.vm.hostname = "efarhatS"
     control.vm.network "private_network", ip: "192.168.56.110"
-    server.vm.provision "shell", inline: <<-SHELL
+    control.vm.provision "shell", inline: <<-SHELL
       curl -sfL https://get.k3s.io | \
       INSTALL_K3S_EXEC="--node-ip=192.168.56.110 --advertise-address=192.168.56.110 --tls-san=192.168.56.110" sh -
     SHELL
