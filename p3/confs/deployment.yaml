@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
         - name: app2
-          image: nginx:alpine
+          image: wil42/playground
           ports:
             - containerPort: 80
           volumeMounts:
