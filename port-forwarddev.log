@@ -1,0 +1,14 @@
+Forwarding from 127.0.0.1:8888 -> 8888
+Forwarding from [::1]:8888 -> 8888
+Handling connection for 8888
+Handling connection for 8888
+Handling connection for 8888
+Handling connection for 8888
+Handling connection for 8888
+Handling connection for 8888
+Handling connection for 8888
+Handling connection for 8888
+Handling connection for 8888
+Handling connection for 8888
+E1028 11:42:22.071005   49788 portforward.go:424] "Unhandled Error" err="an error occurred forwarding 8888 -> 8888: error forwarding port 8888 to pod b43f9b941e5f8db95262607ed018b2ce3fd676febe97212f556e0e57b43ae253, uid : network namespace for sandbox \"b43f9b941e5f8db95262607ed018b2ce3fd676febe97212f556e0e57b43ae253\" is closed"
+error: lost connection to pod
