@@ -1,0 +1,102 @@
+global:
+  # Use your k3d domain or localhost
+  hosts:
+    domain: k3d.local
+    https: false
+
+  # Ingress configuration for k3d (using Traefik)
+  ingress:
+    enabled: true
+    class: traefik
+    configureCertmanager: false
+    tls:
+      enabled: false
+
+  # Disable auto DevOps
+  appConfig:
+    enableUsagePing: false
+    enableSeatLink: false
+
+  # Use minimal resources
+  time_zone: UTC
+
+# Disable components you don't need for minimal setup
+installCertmanager: false
+
+nginx-ingress:
+  enabled: false
+
+prometheus:
+  install: false
+
+gitlab-runner:
+  install: false
+
+# Configure PostgreSQL with minimal resources
+postgresql:
+  install: true
+  metrics:
+    enabled: false
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+
+# Configure Redis with minimal resources
+redis:
+  install: true
+  metrics:
+    enabled: false
+  master:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+
+# Configure Minio (object storage) with minimal resources
+minio:
+  install: true
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+
+# GitLab components with minimal resources
+gitlab:
+  webservice:
+    minReplicas: 1
+    maxReplicas: 1
+    resources:
+      requests:
+        cpu: 200m
+        memory: 512Mi
+
+  sidekiq:
+    minReplicas: 1
+    maxReplicas: 1
+    resources:
+      requests:
+        cpu: 100m
+        memory: 512Mi
+
+  gitaly:
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+
+  gitlab-shell:
+    minReplicas: 1
+    maxReplicas: 1
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+
+# Registry (optional - can be disabled)
+registry:
+  enabled: true
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi

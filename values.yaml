@@ -1,0 +1,67 @@
+global:
+  edition: ce
+  hosts:
+    domain: localhost
+    externalIP: 127.0.0.1
+    https: false
+  ingress:
+    configureCertmanager: false
+    tls:
+      enabled: false
+  kas:
+    enabled: false
+
+installCertmanager: false
+
+gitlab-runner:
+  install: false
+
+nginx-ingress:
+  enabled: false
+
+certmanager-issuer:
+  enabled: false
+
+registry:
+  enabled: false
+
+prometheus:
+  install: false
+grafana:
+  install: false
+
+gitlab:
+  webservice:
+    replicaCount: 1
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "1Gi"
+sidekiq:
+    minReplicas: 1
+    maxReplicas: 1
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "512Mi"
+
+gitlab-shell:
+    replicaCount: 1
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "128Mi"
+
+postgresql:
+  metrics:
+    enabled: false
+
+redis:
+  metrics:
+    enabled: false
+
+prometheus:
+  install: false
+
+grafana:
+  enabled: false
